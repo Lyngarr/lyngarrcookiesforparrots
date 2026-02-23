@@ -21,7 +21,7 @@ public abstract class ParrotEntityMixin {
     private void onInteract(PlayerEntity player, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
         ParrotEntity parrot = (ParrotEntity)(Object)this;
         ItemStack stack = player.getStackInHand(hand);
-        World world = parrot.getWorld();
+        World world = parrot.getEntityWorld();
 
         if (stack.isIn(ItemTags.PARROT_FOOD)) {
             cir.setReturnValue(ActionResult.FAIL);
@@ -33,13 +33,13 @@ public abstract class ParrotEntityMixin {
                 cir.setReturnValue(ActionResult.FAIL);
                 return;
             }
-            if (!world.isClient) {
+            if (!world.isClient()) {
                 if (player.getRandom().nextInt(10) == 0) {
                     parrot.setOwner(player);
                     parrot.setTamed(true, true);
-                    parrot.getWorld().sendEntityStatus(parrot, (byte)7); // heart particles
+                    parrot.getEntityWorld().sendEntityStatus(parrot, (byte)7); // heart particles
                 } else {
-                    parrot.getWorld().sendEntityStatus(parrot, (byte)6); // smoke particles
+                    parrot.getEntityWorld().sendEntityStatus(parrot, (byte)6); // smoke particles
                 }
                 stack.decrement(1);
             }
